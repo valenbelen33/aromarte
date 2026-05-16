@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aromarte</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #eaf8ff;
+    color: #4a5d66;
+    line-height: 1.8;
+}
+
+.portada {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url("mi-imagen.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    transition: opacity 0.2s linear;
+}
+
+.portada::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(173, 216, 230, 0.20),
+        rgba(173, 216, 230, 0.55)
+    );
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-contenido {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    padding: 50px;
+    border-radius: 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.10);
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    margin: 0;
+    color: #5a7d8a;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-top: 15px;
+    color: #6c8b96;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    z-index: 1000;
+    font-size: 28px;
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    backdrop-filter: blur(10px);
+}
+
+.menu {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 260px;
+    height: 100%;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(16px);
+    box-shadow: 6px 0 30px rgba(0,0,0,0.08);
+    padding-top: 100px;
+    transition: left 0.35s ease;
+    z-index: 999;
+}
+
+.menu.abierto {
+    left: 0;
+}
+
+.menu a {
+    display: block;
+    padding: 18px 32px;
+    color: #5a7d8a;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 14px;
+    margin: 6px 14px;
+}
+
+.menu a:hover {
+    background: #e8f7ff;
+}
+
+.contenido {
+    background: #eaf8ff;
+    padding: 80px 8%; 
+}
+
+.seccion {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    border-radius: 32px;
+    padding: 50px;
+    margin-bottom: 50px;
+    box-shadow: 0 20px 60px rgba(90,125,138,0.08);
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #5a7d8a;
+    margin-top: 0;
+}
+
+.encuesta-frame {
+    margin-top: 30px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(90,125,138,0.08);
+    background: white;
+    padding: 10px;
+}
+
+.encuesta-frame iframe {
+    width: 100%; 
+    height: 900px;
+    border: none;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-contenido,
+    .seccion {
+        padding: 30px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="portada" id="portada"></div>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="menu" id="menu">
+    <a href="#descripcion">Aromarte</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="#encuesta">Encuesta</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-contenido">
+        <h1>Aromarte</h1>
+        <p>Velas aromáticas artesanales que transforman cada espacio en bienestar.</p>
+    </div>
+</section>
+
+<div class="contenido">
+
+    <section class="seccion" id="descripcion">
+        <h2>Nuestra Esencia</h2>
+        <p>
+            <strong>Aromarte</strong> es una marca de velas aromáticas artesanales
+            que combina fragancias exclusivas, diseño y calidad para crear
+            ambientes cálidos y acogedores. Cada vela está hecha con dedicación
+            para transformar cualquier espacio en una experiencia de bienestar,
+            armonía y confort.
+        </p>
+    </section>
+
+    <section class="seccion" id="encuesta">
+        <h2>Encuesta</h2>
+        <p>Nos encantaría conocer tu opinión sobre <strong>Aromarte</strong>.</p>
+
+        <div class="encuesta-frame">
+            <iframe
+                src="https://docs.google.com/forms/d/e/1FAIpQLSebrF6JfnhUkzT0OeN5actm8rt0s_sF9VyN5sjKbidEKPKJ6Q/viewform?embedded=true">
+                Cargando…
+            </iframe>
+        </div>
+    </section>
+
+    <section class="seccion" id="contacto">
+        <h2>Contacto</h2>
+        <p>📧 contacto@aromarte.com</p>
+        <p>📷 Instagram: @aromarte</p>
+        <p>📍 Buenos Aires, Argentina</p>
+    </section>
+
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('abierto');
+}
+
+window.addEventListener('scroll', function () {
+    const portada = document.getElementById('portada');
+    const scroll = window.scrollY;
+    const opacity = Math.max(1 - scroll / window.innerHeight, 0);
+    portada.style.opacity = opacity;
+}); 
+</script>
+
+</body>
+</html>
+```
+
+
